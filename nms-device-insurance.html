@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NMS Device Insurance Script - Ison Xperiences</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: Arial, sans-serif; line-height: 1.8; background-color: #f4f4f4; color: #333; }
+
+        .container {
+            max-width: 1000px;
+            margin: 20px auto 40px;
+            background: #fff;
+            padding: 25px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0,0,0,0.1);
+        }
+
+        /* Logos */
+        .logo-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 40px;
+            margin-bottom: 20px;
+            padding-bottom: 18px;
+            border-bottom: 3px solid #0077cc;
+        }
+
+        img.logo { max-width: 160px; max-height: 90px; object-fit: contain; }
+
+        h1 { color: #1a1a1a; text-align: center; font-size: 1.4em; margin-bottom: 4px; }
+        h2 { color: #0077cc; text-align: center; font-size: 1em; font-weight: normal; margin-bottom: 20px; }
+
+        /* Search */
+        .search-bar {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: #f9f9f9;
+            border: 2px solid #ddd;
+            border-radius: 25px;
+            padding: 8px 16px;
+            margin-bottom: 20px;
+            transition: border-color 0.2s;
+        }
+        .search-bar:focus-within { border-color: #0077cc; }
+        .search-bar input { border: none; background: transparent; outline: none; font-size: 0.95em; width: 100%; color: #333; }
+        .search-bar input::placeholder { color: #aaa; }
+        #search-count { font-size: 0.8em; color: #888; white-space: nowrap; }
+
+        /* Section heading */
+        .section-heading {
+            background: #0077cc;
+            color: #fff;
+            padding: 8px 15px;
+            border-radius: 5px;
+            margin: 22px 0 10px 0;
+            font-size: 0.95em;
+            font-weight: bold;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* Script lines */
+        .script-line {
+            background: #f0f7ff;
+            border-left: 4px solid #0077cc;
+            padding: 10px 15px;
+            margin: 7px 0;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .script-line.instruction {
+            background: #fff4ec;
+            border-left: 4px solid #c45911;
+            color: #7d3900;
+            font-style: italic;
+        }
+
+        .script-line.warning {
+            background: #fff5f5;
+            border-left: 4px solid #c0392b;
+            color: #c0392b;
+            font-weight: bold;
+        }
+
+        .script-line.compliance {
+            background: #fffbe6;
+            border-left: 4px solid #f0a500;
+            font-weight: bold;
+        }
+
+        .script-line.highlight-red {
+            background: #fff5f5;
+            border-left: 4px solid #c0392b;
+            color: #c0392b;
+        }
+
+        .script-line.transition {
+            background: #f0fff4;
+            border-left: 4px solid #00b050;
+            color: #1a6b35;
+            font-weight: bold;
+        }
+
+        .script-line.pricing {
+            background: #eef6ff;
+            border-left: 4px solid #0055a5;
+            font-weight: bold;
+            color: #003d7a;
+        }
+
+        .script-line ol, .script-line ul { padding-left: 20px; margin: 4px 0; }
+
+        mark { background: #ffeb3b; color: #000; border-radius: 2px; padding: 0 2px; }
+
+        /* Legend */
+        .legend {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 0 0 20px 0;
+            font-size: 0.8em;
+            padding: 10px 15px;
+            background: #f9f9f9;
+            border-radius: 6px;
+        }
+        .legend-item { display: flex; align-items: center; gap: 6px; }
+        .legend-box { width: 14px; height: 14px; border-radius: 3px; flex-shrink: 0; }
+
+        footer {
+            margin-top: 40px;
+            font-size: 13px;
+            color: #888;
+            text-align: center;
+            border-top: 3px solid #0077cc;
+            padding-top: 15px;
+        }
+    </style>
+</head>
+<body>
+<div class="container">
+
+    <!-- Logos -->
+    <div class="logo-container">
+        <img src="ison-logo2.png" alt="Ison Xperiences Logo" class="logo">
+        <img src="logo.png" alt="NMS Insurance Services Logo" class="logo">
+    </div>
+
+    <h1>NMS Device Insurance Script</h1>
+    <h2>Ison Xperiences | DStv Device Insurance</h2>
+
+    <!-- Search -->
+    <div class="search-bar">
+        <span>🔍</span>
+        <input type="text" id="searchInput" placeholder="Search script…" oninput="doSearch()">
+        <span id="search-count"></span>
+    </div>
+
+    <!-- Legend -->
+    <div class="legend">
+        <div class="legend-item"><div class="legend-box" style="background:#f0f7ff;border:2px solid #0077cc;"></div><span>Agent script line</span></div>
+        <div class="legend-item"><div class="legend-box" style="background:#fffbe6;border:2px solid #f0a500;"></div><span>Compliance / Disclosure</span></div>
+        <div class="legend-item"><div class="legend-box" style="background:#fff4ec;border:2px solid #c45911;"></div><span style="color:#7d3900;">Agent instruction</span></div>
+        <div class="legend-item"><div class="legend-box" style="background:#fff5f5;border:2px solid #c0392b;"></div><span style="color:#c0392b;">Important / Warning</span></div>
+        <div class="legend-item"><div class="legend-box" style="background:#eef6ff;border:2px solid #0055a5;"></div><span style="color:#003d7a;">Pricing</span></div>
+        <div class="legend-item"><div class="legend-box" style="background:#f0fff4;border:2px solid #00b050;"></div><span style="color:#1a6b35;">Closing / Transition</span></div>
+    </div>
+
+    <!-- INTRODUCTION -->
+    <div class="section-heading">Introduction</div>
+
+    <div class="script-line">Good day, my name is <strong>[Agent Name]</strong>, and I'm calling from <strong>IsonXperiences</strong> on behalf of <strong>NMS/Multichoice</strong>.<br>Mr/Ms <strong>[Customer Name]</strong>, thank you for being a valued customer and for trusting us with your DStv subscription.</div>
+    <div class="script-line compliance">Please note: All calls are recorded for quality and security purposes. A copy can be made available upon request.</div>
+    <div class="script-line">For security purposes please may I confirm the following?
+        <ul>
+            <li>Name</li>
+            <li>ID number / customer number</li>
+            <li>Residential address</li>
+            <li>Email address</li>
+            <li>Cellphone number</li>
+        </ul>
+    </div>
+    <div class="script-line instruction">Customer provides details and FAIS Representative checks and updates details where needed.</div>
+    <div class="script-line compliance">Mr customer, we care about your privacy — please note that all your Personal Information is processed in accordance with applicable privacy laws and our privacy policy.</div>
+    <div class="script-line instruction">THEN please check the customer's account for devices that do not have active device insurance on them.</div>
+    <div class="script-line instruction">AND sell device insurance to the customer; then sell installation insurance.</div>
+
+    <!-- SALES PITCH -->
+    <div class="section-heading">Sales Pitch</div>
+
+    <div class="script-line">Mr. / Mrs.___________ I've noticed that you don't have device insurance on device <strong>xxx</strong>?</div>
+    <div class="script-line pricing">The monthly premium is:
+        <ul>
+            <li><strong>R29</strong> for a DStv decoder</li>
+            <li><strong>R41</strong> for an Explora or PVR</li>
+            <li><strong>R41</strong> for an Explora Ultra</li>
+            <li><strong>R31</strong> for a C model router</li>
+            <li><strong>R27</strong> for an R model router</li>
+            <li><strong>R31</strong> for a Streama</li>
+        </ul>
+        <em>(Tell the customer the applicable premium for his/her device.)</em>
+    </div>
+    <div class="script-line compliance">Moreover, when you activate your DStv Device Insurance you earn additional <strong>DStv Rewards stars!</strong></div>
+    <div class="script-line">With DStv Rewards, you get rewarded just for being part of the DStv family. DStv Insurance makes it easy for you to earn more stars while protecting your device.</div>
+    <div class="script-line compliance"><strong>Would you be interested in device insurance?</strong></div>
+
+    <div class="script-line instruction">If the customer says YES — go straight to <strong>IF YES</strong> section below.</div>
+    <div class="script-line instruction">IF NO — load an interaction in Clarity (type: not interested in XXXXX) and follow standard DStv procedures to close the call.</div>
+    <div class="script-line instruction">If the customer already has all DStv insurance products, follow the standard DStv procedures to close the call.</div>
+
+    <!-- IF YES -->
+    <div class="section-heading">IF YES — FAIS Disclosures &amp; Activation</div>
+
+    <div class="script-line">I need to disclose some information to you before I can activate your policy.</div>
+    <div class="script-line instruction">(Proceed with FAIS disclosures, waiting periods, and policy terms as per compliance.)</div>
+    <div class="script-line highlight-red">I am an authorised representative of <strong>NMS Insurance Services</strong>, a licensed microinsurer and authorised financial services provider. I meet the fit and proper requirements and have no conflict of interest. NMS has professional indemnity cover and accepts responsibility for my mandated activities.</div>
+    <div class="script-line instruction">(Continue with product-specific disclosures, waiting periods, and terms.)</div>
+    <div class="script-line instruction"><strong>NOW GO TO THE APPLICABLE INSURANCE PRODUCT SECTION BELOW</strong></div>
+
+    <!-- DEVICE INSURANCE -->
+    <div class="section-heading">Device Insurance — Product Details</div>
+
+    <div class="script-line">Mr. / Mrs. __________, device insurance covers your device for:
+        <ol>
+            <li><strong>Technical, mechanical or electrical malfunctions and wear and tear.</strong> A three-month waiting period applies from the date of activation of the policy. A device from our service stock of the same or similar type will be provided to you in the event of a claim.</li>
+            <li><strong>Total loss or damage due to fire, lightning, flood, explosions, theft and attempted theft.</strong> No waiting period applies. A new device of the same or similar type will be provided to you in the event of a claim.</li>
+        </ol>
+    </div>
+
+    <div class="script-line">Your monthly premium will be:
+        <ol>
+            <li class="pricing">R<strong>xxx</strong> (say the monthly premium) on <strong>XXXXX</strong> (say the device make and serial number), and</li>
+            <li class="pricing">R<strong>xxx</strong> (say the monthly premium) on <strong>XXXXX</strong> (say the device make and serial number), and</li>
+            <li class="pricing">R<strong>xxx</strong> (say the monthly premium) on <strong>XXXXX</strong> (say the device make and serial number)…</li>
+        </ol>
+    </div>
+
+    <div class="script-line">We do not charge an excess fee when you claim.</div>
+    <div class="script-line warning">Installation costs and remote controls are <strong>not covered</strong>.</div>
+    <div class="script-line warning">Devices outside of South Africa are <strong>not covered</strong>.</div>
+    <div class="script-line">The cooling off period is <strong>15 days</strong> after the date of receipt of the policy documents.</div>
+    <div class="script-line compliance"><strong>Would you like to take out Device Insurance?</strong></div>
+
+    <div class="script-line instruction">IF the customer says NO — load an interaction in Clarity (type: not interested in device insurance) and follow standard DStv procedures to close the call.</div>
+    <div class="script-line instruction">If the customer says YES — activate insurance on Clarity to see the quote.</div>
+
+    <!-- TERMS & CONDITIONS -->
+    <div class="section-heading">Terms &amp; Conditions</div>
+
+    <div class="script-line">Your pro-rata premium for this month is <strong>Rxxx</strong>.</div>
+    <div class="script-line">Your monthly premium will be added to your DStv account and needs to be paid each month by your DStv account due date.</div>
+    <div class="script-line warning">The grace period is <strong>15 days</strong> after your due date. If we still do not receive the outstanding premiums within <strong>31 days</strong> your policy will be cancelled. You will be able to claim during this time.</div>
+    <div class="script-line">You need to tell us when your contact details or physical address changes.</div>
+    <div class="script-line">You need to contact NMS if you want to cancel this policy.</div>
+    <div class="script-line compliance">For enquiries, claims and complaints please contact NMS on <strong>011 369 4000</strong> or visit your nearest MultiChoice walk-in centre.</div>
+    <div class="script-line">Our compliance practice is <strong>ISS Compliance (Pty) Ltd</strong>.</div>
+    <div class="script-line compliance">The FAIS Ombud can be contacted on <strong>012 762 5000</strong>.</div>
+    <div class="script-line">NMS pays MultiChoice:
+        <ol>
+            <li>A commission which is a pro rata share of the DStv account collection costs; and</li>
+            <li>An outsource fee which is a pro-rata share of MultiChoice's infrastructure costs.</li>
+        </ol>
+    </div>
+
+    <!-- COMPLIANCE & CONFIRMATION -->
+    <div class="section-heading">Compliance &amp; Confirmation of Sale</div>
+
+    <div class="script-line compliance"><strong>Do you confirm that you have agreed to activate XXXX (say the specific DStv Insurance policy and details)?</strong></div>
+    <div class="script-line instruction">Customer responds…</div>
+
+    <div class="script-line transition">Congratulations, your DStv Insurance policy is now active.</div>
+    <div class="script-line highlight-red">NMSIS will send your policy documents by email or SMS as confirmation of this policy activation. We do not post documents.</div>
+    <div class="script-line">Your policy documents are also available on <strong>DStv WhatsApp</strong>, the <strong>MyDStv App</strong> and the <strong>DStv website</strong>.</div>
+
+    <div class="script-line compliance"><strong>Have you used DStv Self Service?</strong></div>
+    <div class="script-line instruction">If the customer says no, please assist the customer to register and access DStv Self Service. Please encourage WhatsApp usage.</div>
+
+    <div class="script-line transition">Congratulations — your new device care plan is now active.</div>
+    <div class="script-line transition">Thank you for your time and enjoy the rest of your day.</div>
+
+    <footer>
+        <p>NMS Device Insurance | Ison Xperiences | For Agent Use Only</p>
+    </footer>
+</div>
+
+<script>
+    function doSearch() {
+        const query = document.getElementById('searchInput').value.trim().toLowerCase();
+        const countEl = document.getElementById('search-count');
+
+        document.querySelectorAll('mark').forEach(m => {
+            const parent = m.parentNode;
+            parent.replaceChild(document.createTextNode(m.textContent), m);
+            parent.normalize();
+        });
+
+        if (!query) { countEl.textContent = ''; return; }
+
+        let total = 0;
+        const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, null, false);
+        const nodes = [];
+        while (walker.nextNode()) nodes.push(walker.currentNode);
+
+        nodes.forEach(node => {
+            const text = node.textContent;
+            if (text.toLowerCase().includes(query)) {
+                const regex = new RegExp(query.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi');
+                const highlighted = text.replace(regex, match => { total++; return '<mark>' + match + '</mark>'; });
+                const span = document.createElement('span');
+                span.innerHTML = highlighted;
+                node.parentNode.replaceChild(span, node);
+            }
+        });
+
+        countEl.textContent = total > 0 ? total + ' match' + (total > 1 ? 'es' : '') : 'No matches';
+    }
+</script>
+</body>
+</html>
